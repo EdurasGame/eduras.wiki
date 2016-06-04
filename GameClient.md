@@ -60,18 +60,3 @@ Understanding rendering process is *not very easy* quite simple. The following s
 The `GameRenderer` renders the game periodically. This results in draw-calls on every gui element and drawing of gameobjects.
 
 ![Sequence of rendering in client gui](images/renderingprocess.png)
-
-Gui scaling
------------
-
-Gui scaling is currently done in a very simple way. We might have a detailed look at this once it comes to render images. This scaling method might stretch them.
-
-The graphic below describes the scaling process roughly. The following steps are taken:
-
-1.  At first, the map and its objects are rendered as normal. The scaling process is done implicitly by scaling the graphics object.
-
-2.  Secondly, all interface elements like minimap and inventory are drawn onto a separate graphics object.
-
-3.  In the last step, the interface graphics from step two are drawn onto the scaled map at current camera position. The result is presented to user by being drawn onto the client frame.
-
-![Gui scaling flow](images/gui-scaling.png)

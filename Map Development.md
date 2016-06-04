@@ -37,19 +37,20 @@ You have two ways to implement your map. Either put the initialization code into
 Regardless of which way you choose, you have to create a class that extends from `Map`. You will see that you have to override the `buildMap()` method and provide a custom constructor.
 
 Your code structure should look similar to the following:
+```java
+public class SimpleMap extends Map {
 
-    public class SimpleMap extends Map {
-
-        public SimpleMap() {
-            super("simple", "Eduras Team", 500, 500);
-            setCreated("2012-11-10");
-        }
-
-        @Override
-        protected void buildMap() {
-            
-        }
+    public SimpleMap() {
+        super("simple", "Eduras Team", 500, 500);
+        setCreated("2012-11-10");
     }
+
+    @Override
+    protected void buildMap() {
+
+    }
+}
+```
 
 This would create a map named "simple" that was created by "Eduras Team" on November 10th, 2012 and has a size of 500x500.
 
@@ -66,15 +67,15 @@ You now have the choice of direct implementation or file loading. We will descri
 ### Loading from file
 
 To load your map from file, simply put the following code into your build-method. The mapfile must be located in the subpackage "eduras.maps.data". To learn about the structure of the file take a look further down into the section "Map files".
-
-    try {
-        loadFromFile("mapname.erm");
-    } catch (InvalidDataException e) {
-        EduLog.passException(e);
-    } catch (IOException e) {
-        EduLog.passException(e);
-    }
-
+```java
+try {
+    loadFromFile("mapname.erm");
+} catch (InvalidDataException e) {
+    EduLog.passException(e);
+} catch (IOException e) {
+    EduLog.passException(e);
+}
+```
 ### Direct implementation
 
 To directly put your map data in the class file, the `Map` class provides several helping methods:
@@ -123,7 +124,7 @@ To make your file clearly arranged, you can use some tricks the parser allows yo
     For example, the following lines are equal:
 
         @author = Name des Autors
-        @author   =     Name des Authors 
+        @author   =     Name des Authors
 
         @gamemodes = Deathmatch, Team_Deathmatch
         @gamemodes =  Deathmatch  ,  Team_Deathmatch
