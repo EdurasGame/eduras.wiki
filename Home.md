@@ -9,7 +9,7 @@ Here you will find [information about the game itself](game_info.md), [usage tut
 *   Setup and Installation
 *   Settings
 *   Connecting to a game
-*   Creating a map
+*   [Creating a map](Map Editor.md)
 
 # Developer tutorials
 *   
