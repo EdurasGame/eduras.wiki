@@ -16,7 +16,6 @@ Here you will find [information about the game itself](/EdurasGame/eduras/wiki/A
 *   [Structure of the game client](/EdurasGame/eduras/wiki/GameClient)
 *   [Events](/EdurasGame/eduras/wiki/Events)
 *   [Dynamic server sided settings](/EdurasGame/eduras/wiki/Settings-Class-S)
-*   [Interaction modes](/EdurasGame/eduras/wiki/Interaction-Modes)
 *   [Add server console commands](/EdurasGame/eduras/wiki/ServerConsole-Development)
 *   [Automatic server discovery on LAN and Internet](/EdurasGame/eduras/wiki/Server-Discovery)
 *   [Structure of maps and map-files](/EdurasGame/eduras/wiki/Map-Development)
