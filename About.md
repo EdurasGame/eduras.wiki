@@ -4,7 +4,7 @@ About
 [![Screenshot](images/screen1_small.png)](images/screen1.png)
 Screenshot of a very early version
 
-Eduras? is an online multiplayer game which attempts to take the most exciting about current well-known and popular games and recompose them to to make a fresh, never seen game experience.
+Eduras? is an online multiplayer game which attempts to take the most exciting about current well-known and popular games and re-compose them to to make a fresh, never seen game experience.
 
 ### What Eduras? wants to be
 
