@@ -1,6 +1,6 @@
 Welcome to the Eduras? wiki!
 
-Here you will find [information about the game itself](EdurasGame/eduras/wiki/About/), usage tutorials for users, and tutorials for developers.
+Here you will find [information about the game itself](/EdurasGame/eduras/wiki/About/), usage tutorials for users, and tutorials for developers.
 
 
 # User tutorials
@@ -23,4 +23,3 @@ Here you will find [information about the game itself](EdurasGame/eduras/wiki/Ab
 *   [Guidelines for images](/EdurasGame/eduras/wiki/Images)
 *   [Guidelines for audio](/EdurasGame/eduras/wiki/Audio)
 *   [Guidelines for Debugging](/EdurasGame/eduras/wiki/Debugging)
-
