@@ -1,20 +1,16 @@
 What's this about?
 ==================
 
-This document describes the eventing mechanism and lists the available events.
+This document lists and describes the available events.
 
 Eventing mechanism
 ==================
 
-For any network communication that passes information of what is going on at game logic level, we use so called 'events'. The game logic's only input are events, but it also generates events to be passed via network (the server sided logic) or to the gui (the client sided logic). Since the server calculates the effective state of the game, it must be able to throw events telling the client the state of the game or its changes. Thus we need to distinguish between events that are triggered by the server and events triggered by the client.
+Our network structure is based on [EventingServer](https://github.com/EdurasGame/eventingserver) which works with so-called 'Events'. Every event has a unique id. Two distinct events shall have the same id if and only if they are treated equally by the game logic on the receivers side. The convention is that server events shall have ids from 101 to 199, client events from 1 to 99.
 
-*Furthermore, every event has got a unique id. The id must be unique looking at all events and not only for the same event type.* Every event has got an id. Two distinct events shall have the same id if and only if they are treated equally by the game logic on the receivers side. The convention is that server events shall have ids from 101 to 199, client events from 1 to 99.
+Due to bad performance when playing on the Internet, we had to increase the speed by using UDP transmission when appropriate. As a general rule, since UDP provides only unreliable (but faster) transmission, events that are transmitted frequently and where a single event is negligible such as the SET\_POS event which that is sent every 30ms to update your position, should use UDP. Events like OBJECT\_CREATE, however, are mandatory to be received by the client, so they must use TCP.
 
-We have decided to introduce a third type of events, the so called NetworkEvents. Those are events which are not concerned with the actual game, but with the whole networking mechanisms behind. For example, there will be an event when a client connects or disconnected. NetworkEvents have ids between 200 and 299. GUI or Server implementers have to implement a 'NetworkEventListener' and set it on the GUI or Server.
-
-To send the events via network, they must be serialized in some way. We decided to serialize them into a string starting with a '\#\#'. What follows *always* is the id of the event. If there is additional info, see the table below to recognize how it is serialized. The components of the additional information are seperated by '\#'.
-
-Due to bad performance when playing on the Internet, we had to increase the speed by using UDP transmission when appropiate. That is, every event will either be transmitted via TCP or UDP. The NetworkPolicy interface contains a function that determines whether an event shall use TCP or UDP. So, whenever you think of a new event, make sure you assign it the right type of transmission. As a general rule, since UDP provides only unreliable (but faster) transmission, events that are transmitted frequently and where a single event is negligible such as the SET\_POS event, that is sent every 30ms to update your position, should use UDP. Events like OBJECT\_CREATE, that are mandatory to be received by the client must use TCP.
+For clearness, we decided to create an own class for (almost) each Event by inheriting from the 'Event' class. For some rare cases when only a single value is set, there exist generalized Events for transmitting that value. Furthermore, there are some abstract classes that facilitate creating Events that share a common attribute, e.g. an object id.
 
 Creating a new event
 ====================
@@ -31,6 +27,7 @@ Creating a new event
 
 Event list
 ==========
+NOTE: This list is accurate, but probably not complete. Some Events may be missing and hence some ids might be taken already. Carefully check whether the id can be used when implementing new Events.
 
 | Event                 | Protocol | Id=arg0 | Description                                                                    | arg1             | arg2            | arg3                |
 |-----------------------|----------|---------|--------------------------------------------------------------------------------|------------------|-----------------|---------------------|
