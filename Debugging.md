@@ -30,8 +30,9 @@ Logging
 When coding, using EduLog is quite simple. Just don't use `System.out` anymore. Instead, use EduLog's builtin static methods that are quite easy to understand.
 
 First, every class that uses logging requires a static call to retrieve its logger:
-
+```java
     private final static Logger L = EduLog.getLoggerFor(ObjectFactory.class.getName());
+```
 
 Replace `ObjectFactory` with the name of your class.
 
@@ -48,10 +49,11 @@ Then, you can use the `L` class to log:
 -   *log(Level l, String s, Throwable t)* used to append an exception to your message. Use this in catch-blocks for example.
 
 To pass exceptions, use the last method. The following example includes exception passing and also localization:
-
-    try {
-        server.start();
-    } catch (ServerNotReadyForStartException e) {
-        L.log(Level.SEVERE, Localization.getStringF("Server.notready", e.getMessage()), e);
-        return;
-    }
+```java
+try {
+    server.start();
+} catch (ServerNotReadyForStartException e) {
+    L.log(Level.SEVERE, Localization.getStringF("Server.notready", e.getMessage()), e);
+    return;
+}
+```
