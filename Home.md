@@ -1,6 +1,6 @@
 Welcome to the Eduras? wiki!
 
-Here you will find [information about the game itself](/Features), usage tutorials for users, and tutorials for developers.
+Here you will find [information about the game itself](EdurasGame/eduras/wiki/Map-Editor/Features/), usage tutorials for users, and tutorials for developers.
 
 
 # User tutorials
@@ -9,7 +9,7 @@ Here you will find [information about the game itself](/Features), usage tutoria
 *   Setup and Installation
 *   Settings
 *   Connecting to a game
-*   [Creating a map](/Map-Editor)
+*   [Creating a map](/EdurasGame/eduras/wiki/Map-Editor/)
 
 # Developer tutorials
 *   
