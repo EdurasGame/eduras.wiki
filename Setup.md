@@ -16,7 +16,7 @@ This quick start guide explaints how to install and play Eduras?.
 #### Using an executable
 > Note: By default, the client and server version must be identical to be able to connect. To skip version checking, add the commandline parameter `debug=true`.
 
-Download the eduras installer `eduras-setup.jar` from the launcher repo. The installer will download and prepare the latest Eduras?-version from GitHub.
+Download the eduras installer `eduras-setup.jar` from the [launcher repo](https://github.com/EdurasGame/eduras-launcher/releases). The installer will download and prepare the latest Eduras?-version from GitHub.
 You can select a directory where to install Eduras? to.
 
 In the install directory, you will find a bash/commandline script that starts the eduras client.
