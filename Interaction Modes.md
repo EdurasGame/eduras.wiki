@@ -1,7 +1,7 @@
 What's this about?
 ==================
 
-In this chapter, we try to discuss and elaborate the new so-called "build mode" that should be introduced in alpha2. This mode is somehow designed to expand during development and thus this document may not cover all design aspects yet.
+In this chapter, we try to discuss and elaborate the new so-called "build mode" that ~~should be~~ has been introduced in alpha2. This mode is somehow designed to expand during development and thus this document may not cover all design aspects yet.
 
 Nomenclature
 ============
@@ -32,11 +32,11 @@ The following table tries to describe all differences from ego mode in detail.
 Design aspects
 --------------
 
-To make the mode decision more important to the player, (fma) in some game modes or depending on the settings (/fma) the mode cannot be changed immediately (fma) nor at any place (/fma). There is a cooldown after changing mode that prevents the player from switching back instantly. In addition to that, each mode can have an individual minimum time.
+To make the mode decision more important to the player, in some game modes or depending on the settings the mode cannot be changed immediately nor at any place. There is a cooldown after changing mode that prevents the player from switching back instantly. In addition to that, each mode can have an individual minimum time.
 
 ![An example mode switch flow](images/modes_modeswitch.png)
 
-(fma) Depending on game settings (/fma) the mainfigures of players that switched to build mode (fma) might (/fma) stay at its position and thus is still vulnerable. The player should care for his mainfigure himself (fma)(or good communication between teammembers is necessary :)) (/fma). Due to the switching cooldown, this may be a tricky task that leads players to switch to this mode only if they are in a safe position.
+Depending on game settings the mainfigures of players that switched to build mode might stay at its position and thus is still vulnerable. The player should care for his mainfigure himself (or good communication between teammembers is necessary :)). Due to the switching cooldown, this may be a tricky task that leads players to switch to this mode only if they are in a safe position.
 
 Artificial intelligence
 -----------------------
@@ -55,7 +55,7 @@ The final *UnitMover* class is responsible for handling asynchronous unit action
 
 The *PathFinder* interface provides automatic pathfinding. The PathFinder interface is described detailled further below.
 
-### (fma)Option 2
+### Option 2
 
 Another option is to omit AI completely. That definitively sounds weird, but is also a new game experience as well. Omitting AI means, there is no process in the background that autonomously triggers units to move, shoot, use items or do anything else. Every action has to be triggered by the user explicitly. That would have the following consequences:
 
@@ -65,9 +65,11 @@ Another option is to omit AI completely. That definitively sounds weird, but is 
 
 -   More challenging gameplay: The gameplay would be more challenging for players using interactive mode. That can be used as one factor for balancing between interactive and ego mode.
 
-### (fma)Summary
+### Summary
 
 As the AI can be seen as an additional feature set on top of option 2, we should implement both options and make available to the user via different gamemodes/settings. What ever turns out to be more satisfactory to the user can be focused on later.
+
+> Note: Currently, only option 2 is followed and no complex pathfinding implemented.
 
 Implementation: ideas and problems
 ==================================
@@ -89,7 +91,7 @@ To fulfill the requirements of the AI, we need to implement a general pathfindin
 
 ![The PathFinder interface](images/modes_pathfinder.png)
 
-The method `setTarget` should throw an exception if the target point is not reachable (because it's in a block or there is no way to reach the point). (fma) In non-AI interactive mode the unit could simply stop whenever it collides with something. (/fma)
+The method `setTarget` should throw an exception if the target point is not reachable (because it's in a block or there is no way to reach the point). In non-AI interactive mode the unit could simply stop whenever it collides with something.
 
 A very important aspect of pathfinding is that the generated path must keep distance to other objects. Otherwise, the moving object might stuck.
 
@@ -102,15 +104,15 @@ The plan is to provide several simple pathfinding implementations that cover dif
 ![A basic pathfinder mechanism](images/modes_pathfinding_illustration.png)
 
 The implementation of the run method in UnitMover could look like the following (pseudocode):
-
-    active = true;
-    while(!pathFinder.hasReachedTarget()) {
-        unit.setSpeedVector(pathFinder.getMovingDirection());
-        pathFinder.setLocation(unit.currentLoc);
-        Thread.sleep(200);
-    }
-    active = false;
-
+```java
+active = true;
+while(!pathFinder.hasReachedTarget()) {
+    unit.setSpeedVector(pathFinder.getMovingDirection());
+    pathFinder.setLocation(unit.currentLoc);
+    Thread.sleep(200);
+}
+active = false;
+```
 Unit selection and commanding
 -----------------------------
 
@@ -118,7 +120,6 @@ To reduce server load, the client should keep track of selected units. The serve
 
 ![Overview on the flow of selection and commanding units](images/modes_selectcommandflow.png)
 
-(fma) Well done! (/fma)
 
 Programming requirements
 ========================
@@ -136,13 +137,12 @@ Small/simple tasks
 
     In addition, the time of the most recent mode switch of each player is required: `long lastModeSwitch`
 
-3.  New client event: SWITCH\_INTERACTMODE
-
-    | Event                | Id=arg0 | Description                                             | arg1    | arg2    |
+3.  New client event: SWITCH_INTERACTMODE
+  | Event                | Id=arg0 | Description       | arg1    | arg
     |----------------------|---------|---------------------------------------------------------|---------|---------|
     | SWITCH\_INTERACTMODE | 40      | Indicates that player wants to change interaction mode. | ownerId | newMode |
 
-4.  New server event: SET\_INTERACTMODE
+4.  New server event: SET_INTERACTMODE
 
     | Event             | Id=arg0 | Description                     | arg1    | arg2    |
     |-------------------|---------|---------------------------------|---------|---------|
@@ -150,7 +150,7 @@ Small/simple tasks
 
 5.  Add a gui button and/or shortcut for switching modes and display the current mode and cooldown
 
-6.  New client event: SEND\_UNITS
+6.  New client event: SEND_UNITS
 
     | Event       | Id=arg0 | Description                                     | arg1                | arg2    | arg3    | arg4   | arg5, arg6...      |
     |-------------|---------|-------------------------------------------------|---------------------|---------|---------|--------|--------------------|
@@ -166,5 +166,3 @@ Some of these tasks may have to be splitted into multiple subtasks.
 1.  Allow selection of units on clientside (in build mode only). The player selects units by clicking them directly (single selection) or drags a rectangle around them (group selection).
 
 2.  Create a gui that shows selected units and action buttons
-
-
